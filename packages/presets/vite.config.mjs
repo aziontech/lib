@@ -17,7 +17,6 @@ export default createViteConfig({
       'fs/promises',
       'path',
       'cookie',
-      '@aziontech/unenv-preset',
       '@aziontech/utils',
       '@aziontech/config',
     ];

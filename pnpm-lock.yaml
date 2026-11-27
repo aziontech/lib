@@ -113,12 +113,6 @@ importers:
       '@aziontech/config':
         specifier: workspace:*
         version: link:../config
-      '@aziontech/presets':
-        specifier: workspace:*
-        version: link:../presets
-      '@aziontech/types':
-        specifier: workspace:*
-        version: link:../types
       '@aziontech/unenv-preset':
         specifier: workspace:*
         version: link:../unenv-preset
@@ -288,9 +282,6 @@ importers:
       '@aziontech/storage':
         specifier: workspace:*
         version: link:../storage
-      '@aziontech/types':
-        specifier: workspace:*
-        version: link:../types
     devDependencies:
       '@aziontech/vite-config':
         specifier: workspace:^
@@ -437,9 +428,6 @@ importers:
       '@aziontech/types':
         specifier: workspace:*
         version: link:../types
-      '@aziontech/unenv-preset':
-        specifier: workspace:*
-        version: link:../unenv-preset
       '@aziontech/utils':
         specifier: workspace:*
         version: link:../utils
