@@ -32,8 +32,7 @@
     "@aziontech/config": "workspace:*",
     "@aziontech/domains": "workspace:*",
     "@aziontech/applications": "workspace:*",
-    "@aziontech/ai": "workspace:*",
-    "@aziontech/types": "workspace:*"
+    "@aziontech/ai": "workspace:*"
   },
   "devDependencies": {
     "@aziontech/vite-config": "workspace:^"

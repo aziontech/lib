@@ -41,7 +41,6 @@ export default defineConfig({
           'fs',
           'fs/promises',
           'path',
-          '@aziontech/unenv-preset',
           '@aziontech/utils',
           '@aziontech/config',
         ];

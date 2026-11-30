@@ -8,7 +8,6 @@ export default createViteConfig({
     '@aziontech/unenv-preset',
     '@aziontech/utils',
     '@aziontech/config',
-    '@aziontech/presets',
     'accepts',
     'browserify-zlib',
     'dotenv',

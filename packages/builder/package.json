@@ -36,8 +36,6 @@
   ],
   "dependencies": {
     "@aziontech/config": "workspace:*",
-    "@aziontech/presets": "workspace:*",
-    "@aziontech/types": "workspace:*",
     "@aziontech/unenv-preset": "workspace:*",
     "@aziontech/utils": "workspace:*",
     "@babel/plugin-proposal-optional-chaining-assign": "^7.29.7",

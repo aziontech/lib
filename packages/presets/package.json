@@ -39,7 +39,6 @@
   "dependencies": {
     "@aziontech/config": "workspace:*",
     "@aziontech/types": "workspace:*",
-    "@aziontech/unenv-preset": "workspace:*",
     "@aziontech/utils": "workspace:*",
     "cookie": "^1.1.1",
     "mime-types": "^3.0.2",
