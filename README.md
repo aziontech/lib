@@ -10,7 +10,7 @@
 [![GitHub Stars](https://img.shields.io/github/stars/aziontech/lib.svg)](https://github.com/aziontech/lib/stargazers)
 [![Maintainers](https://img.shields.io/badge/maintainers-jotanarciso,%20jcbsfilho,%20pablodiehl-blue.svg)](https://github.com/aziontech/lib/graphs/contributors)
 
-The Azion Libraries provide a suite of tools to interact with various Azion services, including Products (Purge, SQL, Storage) and Utilities (WASM Image Processor, Cookies). Each library is configurable and supports debug mode and environment variable-based configuration.
+The Azion Libraries provide a suite of tools to interact with various Azion services, including Products (SQL, Storage) and Utilities (WASM Image Processor, JWT). Each library is configurable and supports debug mode and environment variable-based configuration.
 
 These libraries are designed to be versatile and can be used both within and outside of the Azion Runtime environment. When used outside of the Azion Runtime, the libraries will interact with Azion services via REST APIs. However, when used within the `Azion Runtime`, the libraries will leverage internal runtime capabilities for enhanced performance and efficiency.
 
@@ -18,18 +18,12 @@ These libraries are designed to be versatile and can be used both within and out
 
 - [Installation](#installation)
 - [Usage](#usage)
-  - [Client](#client)
   - [Storage](./packages/storage/README.md)
   - [SQL](./packages/sql/README.md)
-  - [Purge](./packages/purge/README.md)
-  - [Domains](./packages/domains/README.md)
-  - [Applications](./packages/applications/README.md)
 - Utilities
-  - [Cookies](./packages/cookies/README.md)
   - [Jwt](./packages/jwt/README.md)
   - [WASM Image Processor](./packages/wasm-image-processor/README.md)
   - [Utils](./packages/utils/README.md)
-- [AI](./packages/ai/README.md)
 - [Types](#types)
 - [AzionConfig](#config)
 - [Contributing](#contributing)
@@ -52,7 +46,7 @@ yarn add azion
 
 ### Using the Client vs. Independent Package Functions
 
-The Azion client provides a unified interface to interact with all products and services. You can use the client to access and manage all functionalities across Storage, SQL, Purge, and more. When using the client, you can pass configurations (e.g., `token`, `debug`) explicitly as parameters.
+Each package provides a client to interact with its Azion product (for example Storage and SQL). When using a client, you can pass configurations (e.g., `token`, `debug`) explicitly as parameters.
 
 ```javascript
 import { createClient } from '@aziontech/sql';
@@ -104,77 +98,7 @@ if (data) {
 
 More information on specific functionalities and usage can be found in the README file of each package (e.g., [Storage README](./packages/storage/README.md), [SQL README](./packages/sql/README.md), etc.).
 
-This flexibility allows you to either manage everything through the client for simplicity or call specific functions from each package with more control over environment configurations.
-
-### Client
-
-The Azion Client provides a unified interface to interact with all Azion services.
-
-#### Examples
-
-**JavaScript:**
-
-```javascript
-import { createClient } from '@aziontech/storage';
-
-const client = createClient({ token: 'your-api-token', debug: true });
-
-// Storage
-const { data: newBucket, error } = await client.storage.createBucket({
-  name: 'my-new-bucket',
-  workloads_access: 'read_only',
-});
-console.log(`Bucket created with name: ${newBucket.name}`);
-
-const { data: allBuckets, error } = await client.storage.getBuckets();
-console.log(`Retrieved ${allBuckets.count} buckets`);
-
-// SQL
-const { data: newDatabase, error } = await client.sql.createDatabase('my-new-db');
-console.log(`Database created with ID: ${newDatabase.id}`);
-
-const { data: allDatabases, error } = await client.sql.getDatabases();
-console.log(`Retrieved ${allDatabases.count} databases`);
-
-// Purge
-const { data: purgeResult, error } = await client.purge.purgeURL(['http://example.com/image.jpg']);
-console.log(`Purge successful: ${purgeResult.items}`);
-```
-
-**TypeScript:**
-
-```typescript
-import { createClient } from '@aziontech/storage';
-import type { AzionClient } from '@aziontech/client';
-import type { AzionDatabaseResponse, AzionDatabaseQueryResponse, AzionDatabaseCollection } from '@aziontech/sql';
-import type { AzionStorageResponse, AzionBucket, AzionBucketCollection } from '@aziontech/storage';
-import type { AzionPurgeResponse, AzionPurge } from '@aziontech/purge';
-
-const client: AzionClient = createClient({ token: 'your-api-token', debug: true });
-
-// Storage
-const { data: newBucket, error }: AzionStorageResponse<AzionBucket> = await client.createBucket({
-  name: 'my-new-bucket',
-  workloads_access: 'read_only',
-});
-console.log(`Bucket created with name: ${newBucket.name}`);
-
-const { data: allBuckets, error }: AzionStorageResponse<AzionBucketCollection> = await client.getBuckets();
-console.log(`Retrieved ${allBuckets.count} buckets`);
-
-// SQL
-const { data: newDatabase, error }: AzionDatabaseResponse<AzionDatabase> = await client.sql.createDatabase('my-new-db');
-console.log(`Database created with ID: ${newDatabase.id}`);
-
-const { data: allDatabases, error }: AzionDatabaseResponse<AzionDatabaseCollections> = await client.sql.getDatabases();
-console.log(`Retrieved ${allDatabases.count} databases`);
-
-// Purge
-const { data: purgeResult, error }: AzionPurgeResponse<AzionPurge> = await client.purge.purgeURL([
-  'http://example.com/image.jpg',
-]);
-console.log(`Purge successful: ${purgeResult.items}`);
-```
+This flexibility allows you to either use a package client for simplicity or call specific functions from each package with more control over environment configurations.
 
 ## Types
 
