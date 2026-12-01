@@ -1,5 +1,11 @@
 # @aziontech/presets
 
+## 1.5.2
+
+### Patch Changes
+
+- [#515](https://github.com/aziontech/lib/pull/515) [`da7b1df`](https://github.com/aziontech/lib/commit/da7b1df14ab4ad60d0b6de5ac8597cc117f7c76d) Thanks [@jose-filho-azion](https://github.com/jose-filho-azion)! - Emit the Nitro preset server as a single file by setting `inlineDynamicImports: true`. With code splitting enabled, the entry exported helpers shared with the other chunks (`export { x as default, ... }`), which made the entry impossible to import in Node and not recognizable as an ES Modules handler by the bundler. `azion dev` then ran the file as a plain script and failed with `SyntaxError: Unexpected token 'export'`.
+
 ## 1.5.1
 
 ### Patch Changes
