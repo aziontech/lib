@@ -24,6 +24,7 @@ The Presets package provides pre-configured presets for different frameworks and
 - Rust WASM
 - Stencil
 - Svelte
+- TanStack Start ([docs](./docs/preset-tanstack-start.md))
 - TypeScript
 - VitePress
 - Vue
