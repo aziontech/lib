@@ -1,5 +1,11 @@
 # @aziontech/builder
 
+## 1.1.1
+
+### Patch Changes
+
+- [#509](https://github.com/aziontech/lib/pull/509) [`904cb8b`](https://github.com/aziontech/lib/commit/904cb8bca535c81ef4812245aa707a06ef86ec48) Thanks [@jose-filho-azion](https://github.com/jose-filho-azion)! - Drop workspace dependencies that the source never imports: `@aziontech/presets` and `@aziontech/types` from the builder, and `@aziontech/unenv-preset` from the presets. They were only listed as `dependencies` and as rollup `external` entries, so installing the builder or the presets no longer pulls these packages in.
+
 ## 1.1.0
 
 ### Minor Changes
