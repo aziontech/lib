@@ -19,7 +19,7 @@ export default {
     output: {
       format: 'esm',
       exports: 'named',
-      inlineDynamicImports: false,
+      inlineDynamicImports: true,
     },
     plugins: [
       {
