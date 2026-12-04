@@ -24,6 +24,9 @@ const withoutActive = (value: unknown) =>
     ? undefined
     : JSON.parse(JSON.stringify(value, (key, item) => (key === 'active' ? undefined : item)));
 
+// presets added after the v3 line, so they only declare the v4 and v6 configs
+const presetsWithoutV3 = ['nitro', 'tanstack-start'];
+
 const byName = (name: string) => presets.find((preset) => preset.metadata.name === name) as AzionBuildPreset;
 
 describe('preset configs by API version', () => {
@@ -35,9 +38,9 @@ describe('preset configs by API version', () => {
     },
   );
 
-  it('keeps nitro without a v3 config, as it did not exist on v3', () => {
-    expect(getPresetApiVersions(byName('nitro'))).toEqual([4, 6]);
-    expect(() => resolvePresetConfig(byName('nitro'), 3)).toThrow('does not support config version 3');
+  it.each(presetsWithoutV3)('keeps %s without a v3 config, as it did not exist on v3', (name) => {
+    expect(getPresetApiVersions(byName(name))).toEqual([4, 6]);
+    expect(() => resolvePresetConfig(byName(name), 3)).toThrow('does not support config version 3');
   });
 
   it('has a v3 config for every preset that existed on v3', () => {
@@ -46,11 +49,13 @@ describe('preset configs by API version', () => {
   });
 
   describe('v6', () => {
-    it('is declared by every preset, nitro without a v3 config as it did not exist on v3', () => {
+    it('is declared by every preset, the ones added after v3 without a v3 config', () => {
       const withoutV6 = presets.filter((preset) => !preset.configs?.[6]).map((preset) => preset.metadata.name);
       expect(withoutV6).toEqual([]);
       presets.forEach((preset) =>
-        expect(getPresetApiVersions(preset)).toEqual(preset.metadata.name === 'nitro' ? [4, 6] : [3, 4, 6]),
+        expect(getPresetApiVersions(preset)).toEqual(
+          presetsWithoutV3.includes(preset.metadata.name) ? [4, 6] : [3, 4, 6],
+        ),
       );
     });
 

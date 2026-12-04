@@ -19,6 +19,7 @@ export * from './presets/react';
 export * from './presets/rustwasm';
 export * from './presets/stencil';
 export * from './presets/svelte';
+export * from './presets/tanstack-start';
 export * from './presets/typescript';
 export * from './presets/vitepress';
 export * from './presets/vue';
