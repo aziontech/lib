@@ -19,6 +19,7 @@ const setRateLimitBehaviorSchema = {
         type: {
           type: 'string',
           enum: FIREWALL_RATE_LIMIT_TYPES,
+          default: 'second',
           errorMessage: `The rate limit type must be one of: ${FIREWALL_RATE_LIMIT_TYPES.join(', ')}`,
         },
         limitBy: {
@@ -35,12 +36,11 @@ const setRateLimitBehaviorSchema = {
           errorMessage: 'The maximumBurstSize must be a string',
         },
       },
-      required: ['type', 'limitBy', 'averageRateLimit', 'maximumBurstSize'],
+      required: ['limitBy', 'averageRateLimit'],
       additionalProperties: false,
       errorMessage: {
         additionalProperties: 'No additional properties are allowed in set_rate_limit behavior attributes.',
-        required:
-          "The 'type', 'limitBy', 'averageRateLimit', and 'maximumBurstSize' fields are required in set_rate_limit behavior attributes.",
+        required: "The 'limitBy' and 'averageRateLimit' fields are required in set_rate_limit behavior attributes.",
       },
     },
   },
@@ -100,18 +100,20 @@ const setCustomResponseBehaviorSchema = {
         },
         contentType: {
           type: 'string',
-          errorMessage: 'The contentType must be a string',
+          maxLength: 255,
+          errorMessage: 'The contentType must be a string of at most 255 characters',
         },
         contentBody: {
           type: 'string',
-          errorMessage: 'The contentBody must be a string',
+          maxLength: 500,
+          errorMessage: 'The contentBody must be a string of at most 500 characters',
         },
       },
-      required: ['statusCode', 'contentType', 'contentBody'],
+      required: ['statusCode'],
       additionalProperties: false,
       errorMessage: {
         additionalProperties: 'No additional properties are allowed in the setCustomResponse object',
-        required: "All fields ('statusCode', 'contentType', 'contentBody') are required in setCustomResponse",
+        required: "The 'statusCode' field is required in setCustomResponse",
       },
     },
   },

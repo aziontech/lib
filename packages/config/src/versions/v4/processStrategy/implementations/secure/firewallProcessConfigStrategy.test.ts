@@ -374,7 +374,7 @@ describe('FirewallProcessConfigStrategy', () => {
                 active: false,
                 behaviors: [
                   { type: 'run_function', attributes: { value: '/path/to/f.js' } },
-                  { type: 'set_waf', attributes: { mode: 'learning', waf_id: 999 } },
+                  { type: 'set_waf', attributes: { mode: 'logging', waf_id: 999 } },
                   {
                     type: 'set_rate_limit',
                     attributes: {
@@ -418,7 +418,7 @@ describe('FirewallProcessConfigStrategy', () => {
         active: false,
         behaviors: [
           { type: 'run_function', attributes: { value: '/path/to/f.js' } },
-          { type: 'set_waf', attributes: { mode: 'learning', wafId: 999 } },
+          { type: 'set_waf', attributes: { mode: 'logging', wafId: 999 } },
           {
             type: 'set_rate_limit',
             attributes: {

@@ -119,7 +119,7 @@ export type FirewallBehaviorName =
   | 'set_custom_response';
 export type FirewallRateLimitType = 'second' | 'minute';
 export type FirewallRateLimitBy = 'client_ip' | 'global';
-export type FirewallWafMode = 'learning' | 'blocking';
+export type FirewallWafMode = 'logging' | 'blocking';
 export type FirewallVariable =
   | 'header_accept'
   | 'header_accept_encoding'
@@ -576,17 +576,17 @@ export type AzionFirewallBehaviorItem =
   | {
       type: 'set_rate_limit';
       attributes: {
-        type: FirewallRateLimitType;
+        type?: FirewallRateLimitType;
         limitBy: FirewallRateLimitBy;
         averageRateLimit: string;
-        maximumBurstSize: string;
+        maximumBurstSize?: string;
       };
     }
   | { type: 'deny' }
   | { type: 'drop' }
   | {
       type: 'set_custom_response';
-      attributes: { statusCode: number | string; contentType: string; contentBody: string };
+      attributes: { statusCode: number | string; contentType?: string; contentBody?: string };
     };
 
 /**

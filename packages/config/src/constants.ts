@@ -102,7 +102,7 @@ export const FIREWALL_RATE_LIMIT_TYPES = ['second', 'minute'] as const;
 
 export const FIREWALL_RATE_LIMIT_BY = ['client_ip', 'global'] as const;
 
-export const FIREWALL_WAF_MODES = ['learning', 'blocking'] as const;
+export const FIREWALL_WAF_MODES = ['logging', 'blocking'] as const;
 
 export const FIREWALL_VARIABLES = [
   'header_accept',
