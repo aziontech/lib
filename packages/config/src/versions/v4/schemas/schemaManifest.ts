@@ -213,8 +213,8 @@ const schemaFirewallRuleCriteria = {
       errorMessage: "The 'conditional' field must be one of: if, and, or",
     },
     argument: {
-      type: 'string',
-      errorMessage: "The 'argument' field must be a string.",
+      type: ['string', 'integer'],
+      errorMessage: "The 'argument' field must be a string or an integer.",
     },
   },
   required: ['variable', 'operator', 'conditional'],
@@ -301,7 +301,7 @@ const schemaFirewallRuleBehaviorArguments = {
         errorMessage: "The 'maximum_burst_size' must be a string containing a number.",
       },
     },
-    required: ['type', 'limit_by', 'average_rate_limit'],
+    required: ['limit_by', 'average_rate_limit'],
     additionalProperties: false,
   },
   set_waf: {
@@ -350,14 +350,15 @@ const schemaFirewallRuleBehaviorArguments = {
       },
       content_type: {
         type: 'string',
-        errorMessage: 'The content_type must be a string',
+        maxLength: 255,
+        errorMessage: 'The content_type must be a string with maximum 255 characters',
       },
     },
-    required: ['status_code', 'content_body', 'content_type'],
+    required: ['status_code'],
     additionalProperties: false,
     errorMessage: {
       additionalProperties: 'No additional properties are allowed in the set_custom_response object',
-      required: "All fields ('status_code', 'content_body', 'content_type') are required in set_custom_response",
+      required: "The 'status_code' field is required in set_custom_response",
     },
   },
 };

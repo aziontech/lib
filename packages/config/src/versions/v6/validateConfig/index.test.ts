@@ -991,7 +991,7 @@ describe('validateConfig (v6) waf and firewall', () => {
         expect(() => validateConfig(behavior({ type: 'allow' }))).toThrow();
       });
 
-      it('validates set_waf: the mode is logging or blocking in v6 (learning in v4)', () => {
+      it('validates set_waf: the mode is logging or blocking', () => {
         expect(() =>
           validateConfig(behavior({ type: 'set_waf', attributes: { mode: 'logging', wafId: 'my-waf' } })),
         ).not.toThrow();

@@ -38,11 +38,14 @@ const firewall = {
           properties: {
             name: {
               type: 'string',
-              errorMessage: "Each firewall rule must have a 'name' field of type string",
+              minLength: 1,
+              maxLength: 100,
+              errorMessage: "Each firewall rule must have a 'name' field of type string (1-100 characters)",
             },
             description: {
               type: 'string',
-              errorMessage: "The rule's 'description' field must be a string",
+              maxLength: 1000,
+              errorMessage: "The rule's 'description' field must be a string of at most 1000 characters",
             },
             active: {
               type: 'boolean',
@@ -77,7 +80,7 @@ const firewall = {
             criteria: {
               type: 'array',
               minItems: 1,
-              maxItems: 5,
+              maxItems: 10,
               items: {
                 type: 'object',
                 properties: {
@@ -111,12 +114,19 @@ const firewall = {
                     errorMessage: 'The argument must be a string or number',
                   },
                 },
-                required: ['conditional', 'variable', 'operator', 'argument'],
+                required: ['conditional', 'variable', 'operator'],
                 additionalProperties: false,
+                // only `exists` and `does_not_exist` do not compare with a value
+                if: { properties: { operator: { enum: ['exists', 'does_not_exist'] } }, required: ['operator'] },
+                else: {
+                  required: ['argument'],
+                  errorMessage: {
+                    required: "The 'argument' field is required unless the operator is 'exists' or 'does_not_exist'",
+                  },
+                },
                 errorMessage: {
                   additionalProperties: 'No additional properties are allowed in the criteria object',
-                  required:
-                    "The 'variable', 'operator', 'argument' and 'conditional' fields are required in each criteria object",
+                  required: "The 'variable', 'operator' and 'conditional' fields are required in each criteria object",
                 },
               },
               errorMessage: {
