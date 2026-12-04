@@ -1,5 +1,12 @@
 # @aziontech/presets
 
+## 1.5.3
+
+### Patch Changes
+
+- Updated dependencies [[`d4831a1`](https://github.com/aziontech/lib/commit/d4831a1c98ab45ed08d174e21ae86e03b65a1b05)]:
+  - @aziontech/config@1.2.2
+
 ## 1.5.2
 
 ### Patch Changes

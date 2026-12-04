@@ -1,5 +1,13 @@
 # @aziontech/config
 
+## 1.2.2
+
+### Patch Changes
+
+- [#517](https://github.com/aziontech/lib/pull/517) [`d4831a1`](https://github.com/aziontech/lib/commit/d4831a1c98ab45ed08d174e21ae86e03b65a1b05) Thanks [@jose-filho-azion](https://github.com/jose-filho-azion)! - fix: align the v4 firewall rules with the API
+  
+  The `set_waf` mode of the v4 firewall is now `logging | blocking` (it was `learning | blocking`). The rule limits also follow the API: names up to 100 characters, descriptions up to 1000, up to 10 criteria, `argument` optional for the `exists` and `does_not_exist` operators, `type` and `maximumBurstSize` optional in `set_rate_limit`, and `contentType` (255) and `contentBody` (500) limited and optional in `set_custom_response`.
+
 ## 1.2.1
 
 ### Patch Changes
