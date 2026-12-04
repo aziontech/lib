@@ -1,22 +1,38 @@
 /* eslint-disable */
 /**
  * STREAM_CONTEXT is defined in runtime.env.js for use on the local server
+ *
+ * This file is CommonJS on purpose: `require('stream')` must return the callable `Stream` function, like in Node.js.
+ * With an ES module the bundler returns the module namespace object for `require()`, and libraries such as
+ * readable-stream@3 (winston) fail on `Stream.call(this)`. The named imports and `import stream from 'stream'` keep
+ * working, the bundler reads them from `module.exports`.
  */
 
-const localStream = {};
-const { Duplex, Writable, Readable, Transform, PassThrough, Stream } = STREAM_CONTEXT;
-export const { prototype, pipeline, finished, promises } = STREAM_CONTEXT;
+const { Duplex, Writable, Readable, Transform, PassThrough, Stream, pipeline, finished, promises } = STREAM_CONTEXT;
 
-localStream.pipeline = pipeline;
-localStream.finished = finished;
-localStream.promises = promises;
-localStream.Duplex = Duplex;
-localStream.Writable = Writable;
-localStream.Readable = Readable;
-localStream.Transform = Transform;
-localStream.PassThrough = PassThrough;
-localStream.Stream = Stream;
-localStream.prototype = prototype;
+// `require('stream')` is the legacy `Stream` function in Node.js, and libraries rely on it being callable:
+// readable-stream@3 (winston, ...) does `Stream.call(this)` and `inherits(Readable, Stream)`. So the polyfill must be
+// a function that forwards to the real `Stream`, not a plain object.
+function localStream(...args) {
+  return Stream.apply(this, args);
+}
+Object.setPrototypeOf(localStream, Stream);
+localStream.prototype = Stream.prototype;
+
+// `promises` is an accessor inherited from `Stream`, so the values are defined as own properties instead of assigned
+for (const [name, value] of Object.entries({
+  pipeline,
+  finished,
+  promises,
+  Duplex,
+  Writable,
+  Readable,
+  Transform,
+  PassThrough,
+  Stream,
+})) {
+  Object.defineProperty(localStream, name, { value, writable: true, configurable: true, enumerable: true });
+}
 
 // STREAM_CONTEXT is the real `node:stream` of the host Node.js, which already implements `Readable.toWeb` and
 // `Readable.fromWeb`. These fallbacks are only installed when the host does not have them, see below.
@@ -144,6 +160,4 @@ Writable.fromWeb = function (webStream) {
   });
 };
 
-export { Duplex, PassThrough, Readable, Stream, Transform, Writable };
-
-export default localStream;
+module.exports = localStream;
