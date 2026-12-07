@@ -1,5 +1,16 @@
 # @aziontech/builder
 
+## 1.1.3
+
+### Patch Changes
+
+- [#520](https://github.com/aziontech/lib/pull/520) [`f123196`](https://github.com/aziontech/lib/commit/f123196a919f698bfc37332f6b0fdedee8b5c03d) Thanks [@jose-filho-azion](https://github.com/jose-filho-azion)! - fix(builder): make `require('stream')` return a callable `Stream` in `azion dev`, like in Node.js
+  
+  The `stream` polyfill of `azion dev` (`aziondev:stream`) was an ES module, so a CommonJS `require('stream')` returned the module namespace object. Libraries that call it as a function failed when loaded, e.g. `winston` with `TypeError: Stream2.call is not a function`: `readable-stream@3` does `module.exports = require('stream')` and then `Stream.call(this)`. The polyfill is now CommonJS and exports a function that forwards to the real `Stream`, with `Duplex`, `Readable`, `Transform`, `PassThrough`, `Writable`, `pipeline`, `finished` and `promises` as properties. Named and default imports keep working.
+- Updated dependencies [[`8a72362`](https://github.com/aziontech/lib/commit/8a723627bc562a57d6b22b2cc3c18f37891e86b0), [`f123196`](https://github.com/aziontech/lib/commit/f123196a919f698bfc37332f6b0fdedee8b5c03d), [`28e368c`](https://github.com/aziontech/lib/commit/28e368cc5e4b6591435f9d3d771a70f5424642ed)]:
+  - @aziontech/utils@1.0.1
+  - @aziontech/unenv-preset@1.2.1
+
 ## 1.1.2
 
 ### Patch Changes
