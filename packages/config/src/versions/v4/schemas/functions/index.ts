@@ -70,7 +70,7 @@ const functionsSchema = {
     required: ['name', 'path'],
     additionalProperties: false,
   },
-  errorMessage: "The 'functions' field must be an array of function objects with at least one item",
+  errorMessage: "The 'functions' field must be an array of function objects",
 };
 
 export default functionsSchema;

@@ -310,7 +310,7 @@ const connectorsSchema = {
           },
         ],
         errorMessage:
-          "The 'attributes' field must match either  storage format (bucket, prefix) or HTTP/Live Ingest format (addresses, connectionOptions, modules).",
+          "The 'attributes' field must match either storage format (bucket, prefix) or HTTP/Live Ingest format (addresses, connectionOptions, modules).",
       },
     },
     required: ['name', 'type', 'attributes'],
