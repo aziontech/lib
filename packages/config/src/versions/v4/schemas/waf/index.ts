@@ -103,7 +103,7 @@ const wafSchema = {
     errorMessage: {
       type: "The 'waf' field must be an object",
       additionalProperties: 'No additional properties are allowed in the WAF object',
-      required: "The 'name, active and mode' fields are required in the WAF object",
+      required: "The 'name' and 'engineSettings' fields are required in the WAF object",
     },
   },
   errorMessage: {
