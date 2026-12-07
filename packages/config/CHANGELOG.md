@@ -1,5 +1,11 @@
 # @aziontech/config
 
+## 1.2.3
+
+### Patch Changes
+
+- [#521](https://github.com/aziontech/lib/pull/521) [`d7d25e4`](https://github.com/aziontech/lib/commit/d7d25e4103e2acbece613ce6c96e8257877a4177) Thanks [@jose-filho-azion](https://github.com/jose-filho-azion)! - fix: name the right fields in the v4 validation messages. The WAF messages listed the v3 fields ("name, active and mode") instead of `name` and `engineSettings` (`engine_settings` in the manifest). Other messages named a field that does not exist in that schema: `workloads_access` for `workloadsAccess`, `functions` for `functionsInstances`, `tiered_cache` for `tieredCache`, `workload` for `workloads`, and an unquoted `'type and items'` in the purge. Extra spaces in some messages were removed.
+
 ## 1.2.2
 
 ### Patch Changes
