@@ -851,7 +851,7 @@ Array of `AzionFirewallBehaviorItem` objects. Each item uses a discriminated uni
 A discriminated union — one of:
 
 - `{ type: 'run_function'; attributes: { value: string | number } }` — Run a serverless function (function name or ID).
-- `{ type: 'set_waf'; attributes: { mode: 'logging' | 'blocking'; wafId: string | number } }` — Set WAF ruleset and operation mode.
+- `{ type: 'set_waf'; attributes: { mode: 'logging' | 'blocking'; wafId: string | number } }` — Run the WAF in the given mode. `wafId` is the ID of a WAF that already exists, or the name of a WAF declared in `waf`; the CLI replaces the name by the ID of the WAF it creates.
 - `{ type: 'set_rate_limit'; attributes: { type?: 'second' | 'minute'; limitBy: 'client_ip' | 'global'; averageRateLimit: string; maximumBurstSize?: string } }` — Set rate limit configuration.
 - `{ type: 'deny' }` — Deny the request.
 - `{ type: 'drop' }` — Drop the request.

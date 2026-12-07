@@ -25,6 +25,22 @@ describe('validateConfig (v4) firewall', () => {
       );
     });
 
+    it('accepts the id or the name of a WAF in wafId', () => {
+      [1, 'my-waf'].forEach((wafId) =>
+        expect(() =>
+          validateConfig(behavior({ type: 'set_waf', attributes: { mode: 'blocking', wafId } })),
+        ).not.toThrow(),
+      );
+    });
+
+    it('rejects a wafId that is not an integer or a string', () => {
+      [1.5, true].forEach((wafId) =>
+        expect(() => validateConfig(behavior({ type: 'set_waf', attributes: { mode: 'blocking', wafId } }))).toThrow(
+          'The wafId must be a string (name of a WAF in the config) or an integer (WAF id)',
+        ),
+      );
+    });
+
     it('rejects the learning mode', () => {
       expect(() => validateConfig(behavior({ type: 'set_waf', attributes: { mode: 'learning', wafId: 1 } }))).toThrow(
         'The mode must be one of: logging, blocking',

@@ -56,9 +56,9 @@ describe('v4 error messages name the right field', () => {
     });
 
     it('describes the firewall rule item', () => {
-      expect(() =>
-        validateManifest({ ...base, firewall: [{ main_settings: { name: 'fw' }, rules_engine: ['x'] }] }),
-      ).toThrow('Each firewall rule must be an object');
+      expect(() => validateManifest({ ...base, firewall: [{ name: 'fw', rules_engine: ['x'] }] })).toThrow(
+        'Each firewall rule must be an object',
+      );
     });
   });
 });

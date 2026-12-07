@@ -65,8 +65,8 @@ const setWafRuleSetBehaviorSchema = {
           errorMessage: `The mode must be one of: ${FIREWALL_WAF_MODES.join(', ')}`,
         },
         wafId: {
-          type: ['string', 'number'],
-          errorMessage: 'The wafId must be a string or number',
+          type: ['string', 'integer'],
+          errorMessage: 'The wafId must be a string (name of a WAF in the config) or an integer (WAF id)',
         },
       },
       required: ['mode', 'wafId'],

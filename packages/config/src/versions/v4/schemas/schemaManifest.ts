@@ -18,7 +18,7 @@ import {
   EDGE_CONNECTOR_LOAD_BALANCE_METHOD,
   EDGE_CONNECTOR_TRANSPORT_POLICY,
   EDGE_CONNECTOR_TYPES,
-  FIREWALL_BEHAVIOR_NAMES,
+  FIREWALL_NO_ARGS_BEHAVIORS,
   FIREWALL_RATE_LIMIT_BY,
   FIREWALL_RATE_LIMIT_TYPES,
   FIREWALL_RULE_CONDITIONALS,
@@ -189,8 +189,7 @@ const schemaWafManifest = {
   additionalProperties: false,
   errorMessage: {
     additionalProperties: 'No additional properties are allowed in waf items.',
-    required:
-      "The 'name' and 'engine_settings' fields are required in each waf item.",
+    required: "The 'name' and 'engine_settings' fields are required in each waf item.",
   },
 };
 
@@ -199,8 +198,8 @@ const schemaFirewallRuleCriteria = {
   properties: {
     variable: {
       type: 'string',
-      enum: FIREWALL_VARIABLES,
-      errorMessage: "The 'variable' field must be a valid firewall variable.",
+      pattern: `^\\$\\{(${FIREWALL_VARIABLES.join('|')})\\}$`,
+      errorMessage: "The 'variable' field must be a valid firewall variable wrapped in ${}.",
     },
     operator: {
       type: 'string',
@@ -308,8 +307,10 @@ const schemaFirewallRuleBehaviorArguments = {
     type: 'object',
     properties: {
       waf_id: {
-        type: 'integer',
-        errorMessage: 'The waf_id must be an integer',
+        type: ['integer', 'string'],
+        minimum: 1,
+        minLength: 1,
+        errorMessage: 'The waf_id must be an integer (WAF id) or a string (name of a WAF in the config)',
       },
       mode: {
         type: 'string',
@@ -363,30 +364,73 @@ const schemaFirewallRuleBehaviorArguments = {
   },
 };
 
-const schemaFirewallRuleBehavior = {
+const firewallBehaviorWithAttributes = (type: string, attributes: Record<string, unknown>) => ({
   type: 'object',
   properties: {
-    name: {
-      type: 'string',
-      enum: FIREWALL_BEHAVIOR_NAMES,
-      errorMessage: "The behavior 'name' must be a valid firewall behavior.",
-    },
-    target: {
-      oneOf: [
-        { type: 'null' },
-        { type: 'string' },
-        schemaFirewallRuleBehaviorArguments.set_rate_limit,
-        schemaFirewallRuleBehaviorArguments.set_waf,
-        schemaFirewallRuleBehaviorArguments.set_custom_response,
-      ],
-      errorMessage: "The 'target' must be a string, object, or null depending on the behavior.",
-    },
+    type: { const: type },
+    attributes,
   },
-  required: ['name'],
+  required: ['type', 'attributes'],
   additionalProperties: false,
   errorMessage: {
-    required: "The 'name' field is required in firewall behaviors.",
-    additionalProperties: 'No additional properties are allowed in firewall behaviors.',
+    additionalProperties: `No additional properties are allowed in the ${type} behavior.`,
+    required: `The 'type' and 'attributes' fields are required in the ${type} behavior.`,
+  },
+});
+
+const schemaFirewallRuleBehaviorRunFunction = firewallBehaviorWithAttributes('run_function', {
+  type: 'object',
+  properties: {
+    value: {
+      type: ['integer', 'string'],
+      minimum: 1,
+      minLength: 1,
+      errorMessage: "The 'value' field must be an integer (function instance id) or a string (function instance name).",
+    },
+  },
+  required: ['value'],
+  additionalProperties: false,
+  errorMessage: {
+    additionalProperties: 'No additional properties are allowed in run_function behavior attributes.',
+    required: "The 'value' field is required in run_function behavior attributes.",
+  },
+});
+
+const schemaFirewallRuleBehaviorNoArgs = {
+  type: 'object',
+  properties: {
+    type: {
+      type: 'string',
+      enum: FIREWALL_NO_ARGS_BEHAVIORS,
+      errorMessage: "The 'type' field must be a valid firewall behavior type.",
+    },
+  },
+  required: ['type'],
+  additionalProperties: false,
+  errorMessage: {
+    additionalProperties: 'No additional properties are allowed in firewall no-args behaviors.',
+    required: "The 'type' field is required in firewall behaviors.",
+  },
+};
+
+const schemaFirewallRuleBehavior = {
+  if: { type: 'object', properties: { type: { const: 'run_function' } }, required: ['type'] },
+  then: schemaFirewallRuleBehaviorRunFunction,
+  else: {
+    if: { type: 'object', properties: { type: { const: 'set_waf' } }, required: ['type'] },
+    then: firewallBehaviorWithAttributes('set_waf', schemaFirewallRuleBehaviorArguments.set_waf),
+    else: {
+      if: { type: 'object', properties: { type: { const: 'set_rate_limit' } }, required: ['type'] },
+      then: firewallBehaviorWithAttributes('set_rate_limit', schemaFirewallRuleBehaviorArguments.set_rate_limit),
+      else: {
+        if: { type: 'object', properties: { type: { const: 'set_custom_response' } }, required: ['type'] },
+        then: firewallBehaviorWithAttributes(
+          'set_custom_response',
+          schemaFirewallRuleBehaviorArguments.set_custom_response,
+        ),
+        else: schemaFirewallRuleBehaviorNoArgs,
+      },
+    },
   },
 };
 
@@ -399,21 +443,29 @@ const schemaFirewallRule = {
     },
     name: {
       type: 'string',
-      errorMessage: "The 'name' field must be a string.",
+      minLength: 1,
+      maxLength: 100,
+      errorMessage: "The 'name' field must be a string between 1 and 100 characters.",
     },
     criteria: {
       type: 'array',
+      minItems: 1,
+      maxItems: 5,
       items: {
         type: 'array',
+        minItems: 1,
+        maxItems: 10,
         items: schemaFirewallRuleCriteria,
-        errorMessage: "The 'criteria' field must be an array of criteria objects.",
+        errorMessage: "Each 'criteria' block must be an array of 1 to 10 criteria objects.",
       },
-      errorMessage: "The 'criteria' field must be an array of criteria objects.",
+      errorMessage: "The 'criteria' field must be an array of 1 to 5 criteria blocks.",
     },
     behaviors: {
       type: 'array',
+      minItems: 1,
+      maxItems: 10,
       items: schemaFirewallRuleBehavior,
-      errorMessage: "The 'behaviors' field must be an array of behavior objects.",
+      errorMessage: "The 'behaviors' field must be an array of 1 to 10 behavior objects.",
     },
     description: {
       type: 'string',
@@ -504,66 +556,101 @@ const schemaFunctionManifest = {
   additionalProperties: false,
 };
 
-const schemaFirewallManifest = {
-  type: ['object', 'null'],
+const schemaFirewallModule = {
+  type: 'object',
   properties: {
-    main_settings: {
+    enabled: {
+      type: 'boolean',
+      errorMessage: "The 'enabled' field must be a boolean.",
+    },
+  },
+  additionalProperties: false,
+  errorMessage: {
+    type: 'Each firewall module must be an object',
+    additionalProperties: "No additional properties are allowed in firewall modules. Only 'enabled' is allowed.",
+  },
+};
+
+const schemaFirewallManifest = {
+  type: 'object',
+  properties: {
+    name: {
+      type: 'string',
+      minLength: 1,
+      maxLength: 250,
+      errorMessage: "The 'name' field must be a string between 1 and 250 characters.",
+    },
+    modules: {
       type: 'object',
       properties: {
-        name: {
-          type: 'string',
-          errorMessage: "The 'name' field must be a string.",
-        },
-        domains: {
-          type: 'array',
-          items: {
-            type: 'string',
-            errorMessage: "Each domain in the firewall's domains list must be a string",
-          },
-        },
-        is_active: {
-          type: 'boolean',
-          errorMessage: "The 'is_active' field must be a boolean.",
-        },
-        functions_enabled: {
-          type: 'boolean',
-          errorMessage: "The 'functions_enabled' field must be a boolean.",
-        },
-        network_protection_enabled: {
-          type: 'boolean',
-          errorMessage: "The 'network_protection_enabled' field must be a boolean.",
-        },
-        waf_enabled: {
-          type: 'boolean',
-          errorMessage: "The 'waf_enabled' field must be a boolean.",
-        },
-        debug_rules: {
-          type: 'boolean',
-          errorMessage: "The 'debug_rules' field must be a boolean.",
-        },
+        functions: schemaFirewallModule,
+        network_protection: schemaFirewallModule,
+        waf: schemaFirewallModule,
       },
-      required: ['name'],
       additionalProperties: false,
       errorMessage: {
-        additionalProperties: 'No additional properties are allowed in firewall main settings.',
-        required: "The 'name' field is required in firewall main settings.",
+        type: "The 'modules' field must be an object",
+        additionalProperties:
+          "No additional properties are allowed in 'modules'. Use: functions, network_protection, waf.",
       },
+    },
+    debug: {
+      type: 'boolean',
+      errorMessage: "The 'debug' field must be a boolean.",
+    },
+    active: {
+      type: 'boolean',
+      errorMessage: "The 'active' field must be a boolean.",
     },
     rules_engine: {
       type: 'array',
       items: schemaFirewallRule,
       errorMessage: {
-        type: "The 'rules_engine' field must be an array",
-        required: "The 'rules_engine' field must be an array of firewall rules.",
-        additionalProperties: 'No additional properties are allowed in firewall rules.',
+        type: "The 'rules_engine' field must be an array of firewall rules.",
       },
     },
+    functions_instances: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          name: {
+            type: 'string',
+            minLength: 1,
+            maxLength: 100,
+            errorMessage: "The 'name' field must be a string between 1 and 100 characters.",
+          },
+          function: {
+            oneOf: [
+              { type: 'string', minLength: 1 },
+              { type: 'integer', minimum: 1 },
+            ],
+            errorMessage: "The 'function' field must be a function name (string) or id (integer).",
+          },
+          args: {
+            type: 'object',
+            errorMessage: "The 'args' field must be an object.",
+          },
+          active: {
+            type: 'boolean',
+            errorMessage: "The 'active' field must be a boolean.",
+          },
+        },
+        required: ['name', 'function'],
+        additionalProperties: false,
+        errorMessage: {
+          required: "The 'name' and 'function' fields are required in each firewall function instance.",
+          additionalProperties: 'No additional properties are allowed in firewall function instances.',
+        },
+      },
+      errorMessage: "The 'functions_instances' field must be an array of function instances.",
+    },
   },
-  required: ['main_settings'],
+  required: ['name'],
   additionalProperties: false,
   errorMessage: {
     additionalProperties: 'No additional properties are allowed in firewall object.',
-    required: "The 'main_settings' field is required in firewall object.",
+    required: "The 'name' field is required in each firewall item.",
   },
 };
 
