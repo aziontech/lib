@@ -1,5 +1,11 @@
 # @aziontech/config
 
+## 1.2.4
+
+### Patch Changes
+
+- [#523](https://github.com/aziontech/lib/pull/523) [`10da7b7`](https://github.com/aziontech/lib/commit/10da7b786e0d8889e691802f68e0344e4b9eb3f0) Thanks [@jose-filho-azion](https://github.com/jose-filho-azion)! - Fix the v4 manifest schema of the firewall, which still described the old format (`main_settings`, behaviors as `name`/`target`, criteria variable without `${}`) and rejected the manifest generated from the config. It now matches what the config produces and what the API expects (`modules`, behaviors as `type`/`attributes`, limits of the rules). `set_waf` accepts in `waf_id` the ID of an existing WAF or the name of a WAF declared in `waf`, and `wafId` in the config now rejects decimal numbers.
+
 ## 1.2.3
 
 ### Patch Changes

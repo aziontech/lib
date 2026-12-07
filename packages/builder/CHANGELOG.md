@@ -1,5 +1,12 @@
 # @aziontech/builder
 
+## 1.1.5
+
+### Patch Changes
+
+- Updated dependencies [[`10da7b7`](https://github.com/aziontech/lib/commit/10da7b786e0d8889e691802f68e0344e4b9eb3f0)]:
+  - @aziontech/config@1.2.4
+
 ## 1.1.4
 
 ### Patch Changes
