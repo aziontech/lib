@@ -190,7 +190,7 @@ const schemaWafManifest = {
   errorMessage: {
     additionalProperties: 'No additional properties are allowed in waf items.',
     required:
-      "The 'name, mode, active, sql_injection, sql_injection_sensitivity, remote_file_inclusion, remote_file_inclusion_sensitivity, directory_traversal, directory_traversal_sensitivity, cross_site_scripting, cross_site_scripting_sensitivity, evading_tricks, evading_tricks_sensitivity, file_upload, file_upload_sensitivity, unwanted_access, unwanted_access_sensitivity, identified_attack, identified_attack_sensitivity and bypass_addresses' fields are required in each waf item.",
+      "The 'name' and 'engine_settings' fields are required in each waf item.",
   },
 };
 
@@ -252,7 +252,7 @@ const schemaStorageManifest = {
   required: ['name', 'dir', 'prefix'],
   additionalProperties: false,
   errorMessage: {
-    additionalProperties: 'No additional properties are allowed in  storage items.',
+    additionalProperties: 'No additional properties are allowed in storage items.',
     required: "The 'name', 'dir' and 'prefix' fields are required.",
   },
 };
@@ -430,7 +430,7 @@ const schemaFirewallRule = {
   required: ['name', 'criteria', 'behaviors'],
   additionalProperties: false,
   errorMessage: {
-    type: "The 'firewall' field must be an object",
+    type: 'Each firewall rule must be an object',
     required: "The 'name', 'criteria' and 'behaviors' fields are required in firewall rules.",
     additionalProperties: 'No additional properties are allowed in firewall rules.',
   },
@@ -1236,7 +1236,7 @@ const schemaApplicationManifest = {
   additionalProperties: false,
   errorMessage: {
     additionalProperties: 'No additional properties are allowed in application items.',
-    required: "The 'name field are required.",
+    required: "The 'name' field is required in each application item.",
   },
 };
 
@@ -1424,8 +1424,8 @@ const schemaConnectorManifest = {
           required: ['bucket'],
           additionalProperties: false,
           errorMessage: {
-            additionalProperties: 'No additional properties are allowed in  storage attributes.',
-            required: "The 'bucket' field is required in  storage attributes.",
+            additionalProperties: 'No additional properties are allowed in storage attributes.',
+            required: "The 'bucket' field is required in storage attributes.",
           },
         },
         {
@@ -1726,14 +1726,14 @@ const schemaConnectorManifest = {
         },
       ],
       errorMessage:
-        "The 'attributes' field must match either  storage format (bucket, prefix) or HTTP/Live Ingest format (addresses, connection_options, modules).",
+        "The 'attributes' field must match either storage format (bucket, prefix) or HTTP/Live Ingest format (addresses, connection_options, modules).",
     },
   },
   required: ['name', 'type', 'attributes'],
   additionalProperties: false,
   errorMessage: {
-    additionalProperties: 'No additional properties are allowed in  connector items.',
-    required: "The 'name', 'type' and 'attributes' fields are required in each  connector item.",
+    additionalProperties: 'No additional properties are allowed in connector items.',
+    required: "The 'name', 'type' and 'attributes' fields are required in each connector item.",
   },
 };
 
@@ -1756,19 +1756,19 @@ const schemaManifest = {
       type: 'array',
       items: schemaFirewallManifest,
       errorMessage: {
-        type: "The 'firewall' field must be an array of  firewall objects",
+        type: "The 'firewall' field must be an array of firewall objects",
       },
     },
     applications: {
       type: 'array',
       items: schemaApplicationManifest,
       minItems: 1,
-      errorMessage: "The 'applications' field must be an array of  application items with at least one item.",
+      errorMessage: "The 'applications' field must be an array of application items with at least one item.",
     },
     workloads: {
       type: 'array',
       items: schemaWorkloadManifest,
-      errorMessage: "The 'workload' field must be an array of workloads items.",
+      errorMessage: "The 'workloads' field must be an array of workloads items.",
     },
     workload_deployments: {
       type: 'array',
@@ -1958,17 +1958,17 @@ const schemaManifest = {
     functions: {
       type: 'array',
       items: schemaFunctionManifest,
-      errorMessage: "The 'functions' field must be an array of  function items.",
+      errorMessage: "The 'functions' field must be an array of function items.",
     },
     storage: {
       type: 'array',
       items: schemaStorageManifest,
-      errorMessage: "The 'storage' field must be an array of  storage items.",
+      errorMessage: "The 'storage' field must be an array of storage items.",
     },
     kv: {
       type: 'array',
       items: schemaKvManifest,
-      errorMessage: "The 'kv' field must be an array of  kv items.",
+      errorMessage: "The 'kv' field must be an array of kv items.",
     },
   },
   required: ['build', 'applications', 'workloads', 'workload_deployments'],

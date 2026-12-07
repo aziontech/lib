@@ -215,12 +215,12 @@ const applicationsSchema = {
               then: {
                 required: ['enabled', 'topology'],
                 errorMessage: {
-                  required: "When 'enabled' is true, 'topology' is required in the 'tiered_cache' object.",
+                  required: "When 'enabled' is true, 'topology' is required in the 'tieredCache' object.",
                 },
               },
               additionalProperties: false,
               errorMessage: {
-                additionalProperties: "No additional properties are allowed in the 'tiered_cache' object.",
+                additionalProperties: "No additional properties are allowed in the 'tieredCache' object.",
               },
             },
             methods: {
@@ -449,7 +449,7 @@ const applicationsSchema = {
             required: "The 'name' and 'ref' fields are required in each function instance",
           },
         },
-        errorMessage: "The 'functions' field must be an array of function instance objects",
+        errorMessage: "The 'functionsInstances' field must be an array of function instance objects",
       },
     },
     required: ['name'],

@@ -30,7 +30,7 @@ const purgeSchema = {
     additionalProperties: false,
     errorMessage: {
       additionalProperties: 'No additional properties are allowed in purge items.',
-      required: "The 'type and items' fields are required in each purge item.",
+      required: "The 'type' and 'items' fields are required in each purge item.",
     },
   },
 };

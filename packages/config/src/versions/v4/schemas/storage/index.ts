@@ -19,7 +19,7 @@ const storageSchema = {
       workloadsAccess: {
         type: 'string',
         enum: WORKLOADS_ACCESS_TYPES,
-        errorMessage: "The 'workloads_access' field must be one of: read_only, read_write, restricted.",
+        errorMessage: "The 'workloadsAccess' field must be one of: read_only, read_write, restricted.",
       },
       prefix: {
         type: 'string',

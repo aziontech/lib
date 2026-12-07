@@ -165,11 +165,11 @@ const firewall = {
     errorMessage: {
       type: 'Each firewall item must be an object',
       additionalProperties: 'No additional properties are allowed in the firewall object',
-      required: "The 'name' field is required in each  firewall object",
+      required: "The 'name' field is required in each firewall object",
     },
   },
   errorMessage: {
-    type: "The 'firewall' field must be an array of  firewall objects",
+    type: "The 'firewall' field must be an array of firewall objects",
   },
 };
 
