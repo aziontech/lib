@@ -92,7 +92,8 @@ class StorageContext {
     const files = entries
       .filter((entry) => entry.isFile() && !entry.name.includes(this.#metadataPrefix))
       .map((file) => {
-        const pathFile = file.path?.split(pathBucketRoot)?.[1];
+        // `Dirent.path` was removed in Node 24: `parentPath` replaces it
+        const pathFile = (file.parentPath ?? file.path)?.split(pathBucketRoot)?.[1];
         const key = pathFile ? `${pathFile}/${file.name}` : file.name;
         return { key };
       });
