@@ -6,7 +6,7 @@ import { HASHED_ASSETS_PATH } from './ssr';
  *
  * 1. `/_astro/*` (the files Astro content-hashes) is delivered straight from Object Storage with a long
  *    cache, so the most requested files never start the function.
- * 2. Everything else runs the function. The server entry of `@aziontech/astro` serves the remaining files
+ * 2. Everything else runs the function. The server entry of `@aziontech/presets/astro` serves the remaining files
  *    of `<outDir>/client` (public files and prerendered pages) from storage and hands the rest to Astro:
  *    on-demand pages, endpoints, actions and server islands. Routing by file extension here would break
  *    endpoints such as `/sitemap.xml` or `/api/data.json`.

@@ -12,7 +12,7 @@ export const ASTRO_CONFIG_FILES = [
 ] as const;
 
 /** The Astro adapter for Azion. A project that uses it is deployed in SSR mode. */
-export const AZION_ADAPTER = '@aziontech/astro';
+export const AZION_ADAPTER = '@aziontech/presets/astro';
 
 export const DEFAULT_OUT_DIR = 'dist';
 /** File name the adapter gives the server entry, inside `<outDir>/server/`. */
@@ -40,7 +40,7 @@ function stripComments(source: string): string {
 
 /** Whether the source of an Astro config imports the Azion adapter. */
 export function usesAzionAdapter(source: string): boolean {
-  return /['"`]@aziontech\/astro['"`]/.test(stripComments(source));
+  return /['"`]@aziontech\/presets\/astro['"`]/.test(stripComments(source));
 }
 
 /** Access of the functions of the project to its bucket. */
@@ -53,7 +53,8 @@ export type StorageAccess = 'read_only' | 'read_write';
 export function usesWritableStorage(source: string): boolean {
   const code = stripComments(source);
   return (
-    /\bobjectStorage(?:Session|Cache)\s*\(/.test(code) || /['"`]@aziontech\/astro\/(?:session|cache)['"`]/.test(code)
+    /\bobjectStorage(?:Session|Cache)\s*\(/.test(code) ||
+    /['"`]@aziontech\/presets\/astro\/(?:session|cache)['"`]/.test(code)
   );
 }
 
@@ -77,7 +78,7 @@ export function parseOutDir(source: string): string {
 
 /**
  * Whether the project in the current directory renders pages on demand on Azion,
- * which is the case when its Astro config uses the `@aziontech/astro` adapter.
+ * which is the case when its Astro config uses the `@aziontech/presets/astro` adapter.
  *
  * It is read from the config file, not from the build output: the bundler needs the answer
  * to write azion.config, before the project is built.

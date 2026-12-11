@@ -1,6 +1,6 @@
 import { describe, expect, it, jest } from '@jest/globals';
-import { getRuntime, waitUntil } from '../src/fetch';
-import { asRequest } from './helpers';
+import { getRuntime, waitUntil } from './fetch';
+import { asRequest } from './test-helpers';
 
 describe('getRuntime', () => {
   it('is the runtime of the request being handled', async () => {

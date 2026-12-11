@@ -1,5 +1,5 @@
-import { createRequestContext, runWithRequestContext, type RequestContext } from '../src/runtime/context';
-import type { ObjectStore } from '../src/runtime/object-store';
+import { createRequestContext, runWithRequestContext, type RequestContext } from './runtime/context';
+import type { ObjectStore } from './runtime/object-store';
 
 /** Runs `handler` as one request and waits for what it left for after the response. */
 export async function asRequest<T>(

@@ -1,6 +1,6 @@
-# @aziontech/astro
+# Astro Adapter
 
-Astro adapter for the [Azion Web Platform](https://www.azion.com). It lets an Astro project render pages on demand (SSR) in an Azion Function, with its static files in Object Storage.
+Reference of the Astro adapter for the [Azion Web Platform](https://www.azion.com), exported by this package as `@aziontech/presets/astro`. It lets an Astro project render pages on demand (SSR) in an Azion Function, with its static files in Object Storage.
 
 A fully static Astro site does not need this adapter: the `astro` preset of the Azion CLI already deploys it.
 
@@ -12,13 +12,13 @@ A fully static Astro site does not need this adapter: the `astro` preset of the 
 ## Install
 
 ```bash
-npm install @aziontech/astro
+npm install @aziontech/presets
 ```
 
 ```js
 // astro.config.mjs
 import { defineConfig } from 'astro/config';
-import azion from '@aziontech/astro';
+import azion from '@aziontech/presets/astro';
 
 export default defineConfig({
   output: 'server',
@@ -38,7 +38,7 @@ azion link
 azion deploy
 ```
 
-Choose the **Astro** preset in `azion link`. The preset finds the adapter in `astro.config` and deploys the project in SSR mode. See the [Astro preset guide](../presets/docs/preset-astro.md).
+Choose the **Astro** preset in `azion link`. The preset finds the adapter in `astro.config` and deploys the project in SSR mode. See the [Astro preset guide](./preset-astro.md).
 
 ## What the build writes
 
@@ -76,7 +76,7 @@ const { metadata } = Astro.locals.azion;
 For types, extend `App.Locals` in `src/env.d.ts`:
 
 ```ts
-type AzionLocals = import('@aziontech/astro').AzionLocals;
+type AzionLocals = import('@aziontech/presets/astro').AzionLocals;
 
 declare namespace App {
   interface Locals extends AzionLocals {}
@@ -94,7 +94,7 @@ In `astro dev` and `azion dev`, `metadata` is empty and `Astro.clientAddress` is
 ```js
 // astro.config.mjs
 import { defineConfig } from 'astro/config';
-import azion, { objectStorageSession } from '@aziontech/astro';
+import azion, { objectStorageSession } from '@aziontech/presets/astro';
 
 export default defineConfig({
   output: 'server',
@@ -145,7 +145,7 @@ A session that is never destroyed stays in the bucket. Nothing deletes it for yo
 // src/pages/api/cleanup-sessions.ts
 import type { APIRoute } from 'astro';
 import { getSecret } from 'astro:env/server';
-import { cleanupExpiredSessions } from '@aziontech/astro/session';
+import { cleanupExpiredSessions } from '@aziontech/presets/astro/session';
 
 export const POST: APIRoute = async ({ request }) => {
   if (request.headers.get('authorization') !== `Bearer ${getSecret('CLEANUP_TOKEN')}`) {
@@ -166,7 +166,7 @@ Start with Astro's memory provider. It needs no bucket access:
 ```js
 // astro.config.mjs
 import { defineConfig, memoryCache } from 'astro/config';
-import azion from '@aziontech/astro';
+import azion from '@aziontech/presets/astro';
 
 export default defineConfig({
   output: 'server',
@@ -183,7 +183,7 @@ Each isolate has its own memory. A page is rendered once per isolate, and `Astro
 When a render is expensive, or an invalidation has to reach every isolate, use the provider of this adapter:
 
 ```js
-import azion, { objectStorageCache } from '@aziontech/astro';
+import azion, { objectStorageCache } from '@aziontech/presets/astro';
 
 export default defineConfig({
   output: 'server',
@@ -228,7 +228,7 @@ Like sessions, it needs `workloadsAccess: 'read_write'` in the storage of `azion
 
 ### Cleaning up after deploys
 
-The entries of earlier deploys are never read again, but they stay in the bucket. `cleanupOldCacheEntries()` from `@aziontech/astro/cache` deletes them. Call it the way you call the session cleanup.
+The entries of earlier deploys are never read again, but they stay in the bucket. `cleanupOldCacheEntries()` from `@aziontech/presets/astro/cache` deletes them. Call it the way you call the session cleanup.
 
 ## Images
 
@@ -255,7 +255,7 @@ A project with a `src/fetch.ts` receives a bare `Request`, before Astro builds `
 ```ts
 // src/fetch.ts
 import { astro, FetchState } from 'astro/fetch';
-import { getRuntime } from '@aziontech/astro/fetch';
+import { getRuntime } from '@aziontech/presets/astro/fetch';
 
 export default {
   async fetch(request: Request): Promise<Response> {

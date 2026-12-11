@@ -14,7 +14,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { getRuntime } from '../src/fetch';
+import { getRuntime } from './fetch';
 import azion, {
   BUILD_INFO_FILE,
   getAdapter,
@@ -27,7 +27,7 @@ import azion, {
   supportsSplitImageService,
   usesDefaultImageService,
   type AzionAdapterOptions,
-} from '../src/index';
+} from './index';
 
 type Hooks = Record<string, (options: any) => void | Promise<void>>;
 
@@ -35,8 +35,8 @@ const SHARP = { entrypoint: 'astro/assets/services/sharp' };
 const logger = () => ({ info: jest.fn(), warn: jest.fn() });
 
 /**
- * Runs `astro:config:setup`. The root is this package, which builds against an Astro that accepts
- * a split image service.
+ * Runs `astro:config:setup`. The root is this package (jest runs from it), which builds against an Astro
+ * that accepts a split image service.
  */
 function runConfigSetup(
   command: 'build' | 'dev',
@@ -48,7 +48,7 @@ function runConfigSetup(
   hooks['astro:config:setup']({
     command,
     config: {
-      root: pathToFileURL(`${join(__dirname, '..')}/`),
+      root: pathToFileURL(`${process.cwd()}/`),
       outDir: new URL('file:///project/dist/'),
       image: { service },
       ...config,
@@ -99,13 +99,13 @@ describe('azion() integration', () => {
   it('by default, optimizes images with Sharp in the build and serves originals at runtime', () => {
     expect(runConfigSetup('build').image.service).toEqual({
       build: { entrypoint: 'astro/assets/services/sharp', config: {} },
-      runtime: { entrypoint: '@aziontech/astro/image-service', config: {} },
+      runtime: { entrypoint: '@aziontech/presets/astro/image-service', config: {} },
     });
   });
 
   it("turns optimization off with imageService: 'passthrough'", () => {
     const update = runConfigSetup('build', SHARP, { options: { imageService: 'passthrough' } });
-    expect(update.image.service).toEqual({ entrypoint: '@aziontech/astro/image-service', config: {} });
+    expect(update.image.service).toEqual({ entrypoint: '@aziontech/presets/astro/image-service', config: {} });
   });
 
   it("leaves the image config alone with imageService: 'custom'", () => {
@@ -116,7 +116,7 @@ describe('azion() integration', () => {
     const withTtl = runConfigSetup('build', SHARP, {
       config: { session: { driver: objectStorageSession(), ttl: 600 } },
     });
-    expect(withTtl.session.driver).toEqual({ entrypoint: '@aziontech/astro/session', config: { maxAge: 600 } });
+    expect(withTtl.session.driver).toEqual({ entrypoint: '@aziontech/presets/astro/session', config: { maxAge: 600 } });
 
     const own = { session: { driver: objectStorageSession({ maxAge: 60 }), ttl: 600 } };
     expect(runConfigSetup('build', SHARP, { config: own }).session).toBeUndefined();
@@ -155,7 +155,7 @@ describe('azion() integration', () => {
       await hooks['astro:build:done']({});
 
       expect(JSON.parse(readFileSync(join(directory, BUILD_INFO_FILE), 'utf-8'))).toEqual({
-        adapter: '@aziontech/astro',
+        adapter: '@aziontech/presets/astro',
         version: 1,
         session: true,
         cache: false,
@@ -190,7 +190,7 @@ describe('getAdapter', () => {
 
   it('uses the entrypoint API of Astro 6+, with the server entry of this package', () => {
     expect(adapter.entrypointResolution).toBe('auto');
-    expect(adapter.serverEntrypoint).toBe('@aziontech/astro/server');
+    expect(adapter.serverEntrypoint).toBe('@aziontech/presets/astro/server');
   });
 
   it('always builds the client and server folders', () => {
@@ -237,10 +237,14 @@ describe('image service mode', () => {
 describe('sessions and route cache in the config', () => {
   it('have helpers that point at the entrypoints of this package', () => {
     expect(objectStorageSession({ maxAge: 60 })).toEqual({
-      entrypoint: '@aziontech/astro/session',
+      entrypoint: '@aziontech/presets/astro/session',
       config: { maxAge: 60 },
     });
-    expect(objectStorageCache()).toEqual({ name: 'azion', entrypoint: '@aziontech/astro/cache', config: undefined });
+    expect(objectStorageCache()).toEqual({
+      name: 'azion',
+      entrypoint: '@aziontech/presets/astro/cache',
+      config: undefined,
+    });
   });
 
   it('need a writable bucket only when they store something in it', () => {

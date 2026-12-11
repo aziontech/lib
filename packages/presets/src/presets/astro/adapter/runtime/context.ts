@@ -20,7 +20,7 @@ export interface RequestContext {
 
 // The server entry, the session driver and the cache provider are separate entry points of this package.
 // The store lives on `globalThis` so that they share it even if a bundler gives each its own copy of this module.
-const STORE_KEY = Symbol.for('@aziontech/astro:request-context');
+const STORE_KEY = Symbol.for('@aziontech/presets/astro:request-context');
 const globalStore = globalThis as unknown as Record<symbol, AsyncLocalStorage<RequestContext> | undefined>;
 const store = (globalStore[STORE_KEY] ??= new AsyncLocalStorage<RequestContext>());
 

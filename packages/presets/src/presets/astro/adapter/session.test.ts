@@ -1,8 +1,8 @@
 import { describe, expect, it, jest } from '@jest/globals';
-import { createMemoryObjectStore } from '../src/runtime/object-store';
-import { createRevision, headKey, revisionKey } from '../src/runtime/session-revision';
-import { cleanupExpiredSessions, createSessionDriver } from '../src/session';
-import { asRequest, createStaleReadStore } from './helpers';
+import { createMemoryObjectStore } from './runtime/object-store';
+import { createRevision, headKey, revisionKey } from './runtime/session-revision';
+import { cleanupExpiredSessions, createSessionDriver } from './session';
+import { asRequest, createStaleReadStore } from './test-helpers';
 
 const ID = '0b7c1a52-3f0e-4c57-9d53-0a4f3a1e2b6c';
 const PREFIX = 'astro-sessions';

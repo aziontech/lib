@@ -17,7 +17,7 @@ import {
 } from './ssr';
 
 const SSR_CONFIG = `import { defineConfig } from 'astro/config';
-import azion from '@aziontech/astro';
+import azion from '@aziontech/presets/astro';
 
 export default defineConfig({ output: 'server', adapter: azion() });
 `;
@@ -29,25 +29,28 @@ export default defineConfig({});
 describe('usesAzionAdapter', () => {
   it('finds the adapter import, in any quote style', () => {
     expect(usesAzionAdapter(SSR_CONFIG)).toBe(true);
-    expect(usesAzionAdapter('import azion from "@aziontech/astro";')).toBe(true);
-    expect(usesAzionAdapter("const azion = require('@aziontech/astro');")).toBe(true);
+    expect(usesAzionAdapter('import azion from "@aziontech/presets/astro";')).toBe(true);
+    expect(usesAzionAdapter("const azion = require('@aziontech/presets/astro');")).toBe(true);
   });
 
   it('is false without the adapter', () => {
     expect(usesAzionAdapter(STATIC_CONFIG)).toBe(false);
     expect(usesAzionAdapter("import node from '@astrojs/node';")).toBe(false);
+    // the presets package itself, without the adapter subpath
+    expect(usesAzionAdapter("import { astro } from '@aziontech/presets';")).toBe(false);
+    expect(usesAzionAdapter("import adapter from '@aziontech/presets/sveltekit';")).toBe(false);
     // another package of the same scope
-    expect(usesAzionAdapter("import { x } from '@aziontech/astro-tools';")).toBe(false);
+    expect(usesAzionAdapter("import { x } from '@aziontech/presets/astro-tools';")).toBe(false);
   });
 
   it('ignores an import that is commented out', () => {
-    expect(usesAzionAdapter("// import azion from '@aziontech/astro';")).toBe(false);
-    expect(usesAzionAdapter("/* import azion from '@aziontech/astro'; */")).toBe(false);
+    expect(usesAzionAdapter("// import azion from '@aziontech/presets/astro';")).toBe(false);
+    expect(usesAzionAdapter("/* import azion from '@aziontech/presets/astro'; */")).toBe(false);
   });
 });
 
 const SESSION_CONFIG = `import { defineConfig } from 'astro/config';
-import azion, { objectStorageSession } from '@aziontech/astro';
+import azion, { objectStorageSession } from '@aziontech/presets/astro';
 
 export default defineConfig({ adapter: azion(), session: { driver: objectStorageSession(), ttl: 3600 } });
 `;
@@ -56,14 +59,14 @@ describe('usesWritableStorage', () => {
   it('finds sessions and the route cache kept in Object Storage', () => {
     expect(usesWritableStorage(SESSION_CONFIG)).toBe(true);
     expect(usesWritableStorage('cache: { provider: objectStorageCache({ max: 100 }) }')).toBe(true);
-    expect(usesWritableStorage("session: { driver: { entrypoint: '@aziontech/astro/session' } }")).toBe(true);
-    expect(usesWritableStorage('cache: { provider: { entrypoint: "@aziontech/astro/cache" } }')).toBe(true);
+    expect(usesWritableStorage("session: { driver: { entrypoint: '@aziontech/presets/astro/session' } }")).toBe(true);
+    expect(usesWritableStorage('cache: { provider: { entrypoint: "@aziontech/presets/astro/cache" } }')).toBe(true);
   });
 
   it('is false for the adapter alone, for other drivers and for commented-out code', () => {
     expect(usesWritableStorage(SSR_CONFIG)).toBe(false);
     expect(usesWritableStorage("session: { driver: sessionDrivers.redis({ url: '...' }) }")).toBe(false);
-    expect(usesWritableStorage("import { objectStorageSession } from '@aziontech/astro';")).toBe(false);
+    expect(usesWritableStorage("import { objectStorageSession } from '@aziontech/presets/astro';")).toBe(false);
     expect(usesWritableStorage('// session: { driver: objectStorageSession() },')).toBe(false);
   });
 

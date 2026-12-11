@@ -11,7 +11,7 @@ import {
   revisionExpiresAt,
   revisionKey,
   serializeRevisionCookie,
-} from '../src/runtime/session-revision';
+} from './session-revision';
 
 const ID = '0b7c1a52-3f0e-4c57-9d53-0a4f3a1e2b6c';
 const NOW = Date.UTC(2026, 11, 11);

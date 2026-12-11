@@ -22,7 +22,7 @@ async function runFrameworkBuild(): Promise<void> {
 }
 
 /**
- * SSR mode: the project uses the `@aziontech/astro` adapter.
+ * SSR mode: the project uses the `@aziontech/presets/astro` adapter.
  * Runs the Astro build and checks it left the server entry and the client folder where the preset config points.
  */
 async function prebuildSsr(outDir: string, ctx: BuildContext): Promise<void> {

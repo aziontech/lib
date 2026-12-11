@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
-import { trimLeadingSlashes, trimSlashes } from '../src/runtime/path';
+import { trimLeadingSlashes, trimSlashes } from './path';
 
 describe('trimSlashes', () => {
   it('removes the slashes at both ends and keeps the ones inside', () => {

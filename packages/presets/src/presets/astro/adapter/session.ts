@@ -59,7 +59,7 @@ function resolveStore(): ObjectStore {
   if (bound) return bound;
   if (!isDevServer()) {
     throw new Error(
-      '@aziontech/astro/session found no Object Storage bucket bound to the function. ' +
+      '@aziontech/presets/astro/session found no Object Storage bucket bound to the function. ' +
         "Bind the bucket of the project in azion.config (functions[].bindings.storage) with workloadsAccess: 'read_write'.",
     );
   }
@@ -218,7 +218,7 @@ export function createSessionDriver(options: SessionDriverOptions, getStore: () 
   };
 }
 
-/** Session driver for Astro, loaded from the `session.driver` entrypoint `@aziontech/astro/session`. */
+/** Session driver for Astro, loaded from the `session.driver` entrypoint `@aziontech/presets/astro/session`. */
 export default function azionSessionDriver(config?: SessionDriverOptions): SessionDriver {
   let store: ObjectStore | undefined;
   return createSessionDriver(config ?? {}, () => (store ??= resolveStore()));

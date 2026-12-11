@@ -7,7 +7,7 @@ import {
   removeBase,
   resolveAssetPath,
   REVALIDATE_CACHE_CONTROL,
-} from '../src/runtime/assets';
+} from './assets';
 
 describe('resolveAssetPath', () => {
   const directoryFormat = new Set([

@@ -43,7 +43,7 @@ export interface AzionRuntime<Env = Record<string, unknown>> {
  * Shape of `Astro.locals` under this adapter. Extend `App.Locals` with it in `src/env.d.ts`:
  *
  * ```ts
- * type AzionLocals = import('@aziontech/astro').AzionLocals;
+ * type AzionLocals = import('@aziontech/presets/astro').AzionLocals;
  * declare namespace App {
  *   interface Locals extends AzionLocals {}
  * }

@@ -6,7 +6,7 @@
   "module": "./dist/index.mjs",
   "type": "module",
   "scripts": {
-    "compile": "vite build --config vite.config.mjs && vite build --config vite.config.presets.js",
+    "compile": "vite build --config vite.config.mjs && vite build --config vite.config.presets.js && vite build --config vite.config.astro.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "prettier": "prettier --write .",
@@ -20,6 +20,30 @@
       "import": "./dist/index.mjs"
     },
     "./nuxt/*": "./src/presets/nuxt/nitro/*/index.js",
+    "./astro": {
+      "types": "./dist/astro/index.d.ts",
+      "import": "./dist/astro/index.mjs"
+    },
+    "./astro/server": {
+      "types": "./dist/astro/server.d.ts",
+      "import": "./dist/astro/server.mjs"
+    },
+    "./astro/session": {
+      "types": "./dist/astro/session.d.ts",
+      "import": "./dist/astro/session.mjs"
+    },
+    "./astro/cache": {
+      "types": "./dist/astro/cache.d.ts",
+      "import": "./dist/astro/cache.mjs"
+    },
+    "./astro/fetch": {
+      "types": "./dist/astro/fetch.d.ts",
+      "import": "./dist/astro/fetch.mjs"
+    },
+    "./astro/image-service": {
+      "types": "./dist/astro/image-service.d.ts",
+      "import": "./dist/astro/image-service.mjs"
+    },
     "./sveltekit": "./src/presets/svelte/kit/index.js",
     "./sveltekit/cache": "./src/presets/svelte/kit/cache/index.js",
     "./preset/*": "./dist/presets/*",
@@ -47,9 +71,18 @@
     "tinyglobby": "^0.2.17",
     "webpack": "^5.110.3"
   },
+  "peerDependencies": {
+    "astro": "^7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "astro": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@aziontech/vite-config": "workspace:*",
     "@jest/globals": "^30.5.1",
+    "astro": "7.4.14",
     "jest": "^30.5.1",
     "ts-jest": "^29.4.12"
   },

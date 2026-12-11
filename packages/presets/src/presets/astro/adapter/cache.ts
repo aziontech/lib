@@ -353,7 +353,7 @@ const runtimeEnvironment = (): CacheProviderEnvironment => ({
   deployId: getDeployId(),
 });
 
-/** Cache provider for Astro, loaded from the `cache.provider` entrypoint `@aziontech/astro/cache`. */
+/** Cache provider for Astro, loaded from the `cache.provider` entrypoint `@aziontech/presets/astro/cache`. */
 export default function azionCacheProvider(config?: CacheProviderOptions): CacheProvider {
   return createCacheProvider(config, runtimeEnvironment);
 }

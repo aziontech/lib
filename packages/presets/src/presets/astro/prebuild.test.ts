@@ -8,7 +8,7 @@ const skipCtx = { skipFrameworkBuild: true } as BuildContext;
 const buildConfig = {} as BuildConfiguration;
 
 const SSR_CONFIG = `import { defineConfig } from 'astro/config';
-import azion from '@aziontech/astro';
+import azion from '@aziontech/presets/astro';
 
 export default defineConfig({ output: 'server', adapter: azion() });
 `;
@@ -51,7 +51,7 @@ describe('astro prebuild with skipFrameworkBuild', () => {
 
       expect(warn).toHaveBeenCalledTimes(1);
       expect(String(warn.mock.calls[0][0])).toContain('@astrojs/node');
-      expect(String(warn.mock.calls[0][0])).toContain('@aziontech/astro');
+      expect(String(warn.mock.calls[0][0])).toContain('@aziontech/presets/astro');
     });
 
     it('fails when azion.config was generated for the SSR mode', async () => {
@@ -62,7 +62,7 @@ describe('astro prebuild with skipFrameworkBuild', () => {
 
       await expect(prebuild(buildConfig, skipCtx)).rejects.toThrow(
         'azion.config was generated for the SSR mode (its storage is "dist/client"), but astro.config does not use ' +
-          '@aziontech/astro. Delete azion.config and run the build again',
+          '@aziontech/presets/astro. Delete azion.config and run the build again',
       );
     });
 

@@ -19,7 +19,7 @@ function localRuntime<Env>(): AzionRuntime<Env> {
  * ```ts
  * // src/fetch.ts
  * import { astro, FetchState } from 'astro/fetch';
- * import { getRuntime } from '@aziontech/astro/fetch';
+ * import { getRuntime } from '@aziontech/presets/astro/fetch';
  *
  * export default {
  *   async fetch(request: Request) {

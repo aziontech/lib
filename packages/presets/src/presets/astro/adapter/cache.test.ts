@@ -1,14 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- the provider is called with a partial context, not the full Astro types */
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
-import { cleanupOldCacheEntries, createCacheProvider, type CacheProviderOptions } from '../src/cache';
-import {
-  decodeEntry,
-  encodeEntry,
-  getCacheKey,
-  normalizeQueryOptions,
-  type CacheEntry,
-} from '../src/runtime/cache-entry';
-import { createMemoryObjectStore, type ObjectStore } from '../src/runtime/object-store';
+import { cleanupOldCacheEntries, createCacheProvider, type CacheProviderOptions } from './cache';
+import { decodeEntry, encodeEntry, getCacheKey, normalizeQueryOptions, type CacheEntry } from './runtime/cache-entry';
+import { createMemoryObjectStore, type ObjectStore } from './runtime/object-store';
 
 const DEPLOY = '20261211085139';
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
-import { getClientAddress, getRequestMetadata, LOCAL_CLIENT_ADDRESS } from '../src/runtime/request';
+import { getClientAddress, getRequestMetadata, LOCAL_CLIENT_ADDRESS } from './request';
 
 function requestWith(metadata?: Record<string, string>, headers?: Record<string, string>): Request {
   const request = new Request('https://example.com/', { headers });

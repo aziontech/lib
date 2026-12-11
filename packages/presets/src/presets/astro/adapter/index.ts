@@ -11,7 +11,7 @@ export type { CacheCleanupOptions, CacheCleanupResult, CacheProviderOptions, Cac
 export type { SessionCleanupOptions, SessionCleanupResult, SessionDriverOptions } from './session';
 export type { AzionExecutionContext, AzionLocals, AzionRequestMetadata, AzionRuntime } from './types';
 
-const PACKAGE_NAME = '@aziontech/astro';
+const PACKAGE_NAME = '@aziontech/presets/astro';
 /** Entrypoint of the session driver: the value of `session.driver.entrypoint`. */
 export const SESSION_DRIVER_ENTRYPOINT = `${PACKAGE_NAME}/session`;
 /** Entrypoint of the cache provider: the value of `cache.provider.entrypoint`. */
