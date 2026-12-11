@@ -1,6 +1,7 @@
 import type { SessionDriver } from 'astro';
 import { getRequestContext, runInBackground } from './runtime/context';
 import { createMemoryObjectStore, getBoundObjectStore, LruMap, type ObjectStore } from './runtime/object-store';
+import { trimLeadingSlashes } from './runtime/path';
 import {
   createRevision,
   DEFAULT_SESSION_MAX_AGE,
@@ -274,6 +275,6 @@ export async function cleanupExpiredSessions(
   }
 
   const batch = expired.slice(0, limit);
-  await Promise.all(batch.map((key) => store.delete(key.replace(/^\/+/, ''))));
+  await Promise.all(batch.map((key) => store.delete(trimLeadingSlashes(key))));
   return { scanned, deleted: batch.length, remaining: expired.length - batch.length };
 }

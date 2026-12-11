@@ -18,6 +18,7 @@ import {
 } from './runtime/cache-entry';
 import { getRequestContext } from './runtime/context';
 import { getBoundObjectStore, getDeployId, LruMap, type ObjectStore } from './runtime/object-store';
+import { trimLeadingSlashes, trimSlashes } from './runtime/path';
 
 export type { CacheQueryOptions } from './runtime/cache-entry';
 
@@ -91,7 +92,7 @@ export function createCacheProvider(
   getEnvironment: () => CacheProviderEnvironment,
 ): CacheProvider {
   const query = normalizeQueryOptions(options.query);
-  const prefix = (options.prefix || DEFAULT_PREFIX).replace(/^\/+|\/+$/g, '');
+  const prefix = trimSlashes(options.prefix || DEFAULT_PREFIX);
   const maxStoredSize = options.maxStoredSize ?? DEFAULT_MAX_STORED_SIZE;
   const invalidationTtlMs = (options.invalidationTtl ?? 10) * 1000;
 
@@ -385,10 +386,10 @@ export async function cleanupOldCacheEntries(
   const { store, deployId } = environment;
   if (!store) return { scanned: 0, deleted: 0, remaining: 0 };
 
-  const base = `${(options.prefix || DEFAULT_PREFIX).replace(/^\/+|\/+$/g, '')}/`;
+  const base = `${trimSlashes(options.prefix || DEFAULT_PREFIX)}/`;
   const limit = options.limit && options.limit > 0 ? options.limit : 500;
 
-  const keys = (await store.list()).map((key) => key.replace(/^\/+/, '')).filter((key) => key.startsWith(base));
+  const keys = (await store.list()).map(trimLeadingSlashes).filter((key) => key.startsWith(base));
   const old = keys.filter((key) => !key.startsWith(`${base}${deployId}/`));
   const batch = old.slice(0, limit);
   await Promise.all(batch.map((key) => store.delete(key)));

@@ -1,4 +1,5 @@
 import type { SessionRevision } from './context';
+import { trimLeadingSlashes, trimSlashes } from './path';
 
 /** Folder of the bucket that holds the sessions. It is outside the deploy prefix, so sessions survive a deploy. */
 export const DEFAULT_SESSION_PREFIX = 'astro-sessions';
@@ -49,8 +50,6 @@ export function encodeSessionId(id: string): string {
   return `~${btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '')}`;
 }
 
-const trimSlashes = (value: string) => value.replace(/^\/+|\/+$/g, '');
-
 export function revisionKey(prefix: string, id: string, revision: string): string {
   return `${trimSlashes(prefix)}/${encodeSessionId(id)}/${revision}`;
 }
@@ -62,7 +61,7 @@ export function headKey(prefix: string, id: string): string {
 /** Splits a key of the bucket into the session folder and the object name. `undefined` for keys of anything else. */
 export function parseSessionKey(prefix: string, key: string): { session: string; name: string } | undefined {
   const base = `${trimSlashes(prefix)}/`;
-  const normalized = key.replace(/^\/+/, '');
+  const normalized = trimLeadingSlashes(key);
   if (!normalized.startsWith(base)) return undefined;
   const parts = normalized.slice(base.length).split('/');
   if (parts.length !== 2 || !parts[0] || !parts[1]) return undefined;
