@@ -121,6 +121,37 @@ export default config;
 
 📖 **[Read the complete Svelte preset documentation](https://github.com/aziontech/lib/tree/main/packages/presets/docs/preset-svelte.md)**
 
+### Astro Custom Adapter
+
+Supports both Server-Side Rendering (SSR) and Static Site Generation (SSG) for Astro applications.
+
+**Features:**
+
+- SSR support in Azion Functions, with prerendered pages served from Object Storage
+- SSG support with no adapter
+- Sessions and route caching in Object Storage
+- Seamless integration with Azion CLI
+
+**Quick Start:**
+
+```bash
+npm install @aziontech/presets
+```
+
+Configure your `astro.config.mjs`:
+
+```javascript
+import { defineConfig } from 'astro/config';
+import azion from '@aziontech/presets/astro';
+
+export default defineConfig({
+  output: 'server',
+  adapter: azion(),
+});
+```
+
+📖 **[Read the complete Astro preset documentation](https://github.com/aziontech/lib/tree/main/packages/presets/docs/preset-astro.md)**
+
 ## Contributing
 
 We welcome contributions to add support for more frameworks and improve existing presets. Please check the main [Contributing Guidelines](https://github.com/aziontech/lib/tree/main/README.md#contributing) for more information.
