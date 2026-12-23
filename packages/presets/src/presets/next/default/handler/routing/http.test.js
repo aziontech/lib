@@ -119,10 +119,44 @@ describe('parseAcceptLanguage', () => {
 });
 
 describe('adjustRequestForVercel', () => {
-  test('Check headers on request', () => {
-    const req = new Request('http://localhost/test', { cf: {} });
-    const adjustedReq = adjustRequestForVercel(req);
+  const adjusted = (cf, headers = {}) => {
+    const request = Object.assign(new Request('http://localhost/test', { headers }), { cf });
+    return Object.fromEntries(adjustRequestForVercel(request).headers);
+  };
 
-    expect(adjustedReq.headers).toBeDefined();
+  test('gives the location of the client in the headers of Vercel', () => {
+    const cf = {
+      city: 'Porto Alegre',
+      country: 'BR',
+      region: 'Rio Grande do Sul',
+      regionCode: 'RS',
+      latitude: '-30.03283',
+      longitude: '-51.23019',
+    };
+
+    expect(adjusted(cf, { foo: 'bar' })).toEqual({
+      foo: 'bar',
+      'x-vercel-ip-city': 'Porto%20Alegre',
+      'x-vercel-ip-country': 'BR',
+      'x-vercel-ip-country-region': 'RS',
+      'x-vercel-ip-latitude': '-30.03283',
+      'x-vercel-ip-longitude': '-51.23019',
+    });
+  });
+
+  test('encodes a city that a header cannot hold', () => {
+    const city = 'Łódź';
+
+    expect(decodeURIComponent(adjusted({ city })['x-vercel-ip-city'])).toBe(city);
+  });
+
+  test('leaves out what the runtime does not know', () => {
+    expect(adjusted({ country: 'BR' })).toEqual({ 'x-vercel-ip-country': 'BR' });
+    expect(adjusted({})).toEqual({});
+    expect(adjusted(undefined, { foo: 'bar' })).toEqual({ foo: 'bar' });
+  });
+
+  test('replaces a location the client sent', () => {
+    expect(adjusted({ country: 'BR' }, { 'x-vercel-ip-country': 'US' })).toEqual({ 'x-vercel-ip-country': 'BR' });
   });
 });
