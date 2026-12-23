@@ -98,15 +98,29 @@ function parseAcceptLanguage(headerValue) {
     .flat();
 }
 
+/**
+ * Gives a request the headers Vercel has for the location of the client, from `request.cf`.
+ * https://vercel.com/docs/headers/request-headers
+ *
+ * A header the runtime has no value for stays as it came.
+ *
+ * @param request Request of the client.
+ * @returns {Request} Copy of the request with the headers.
+ */
 function adjustRequestForVercel(request) {
+  const { city, country, regionCode, latitude, longitude } = request.cf ?? {};
+  const location = {
+    // Vercel encodes it too: a header cannot hold every character of a name.
+    'x-vercel-ip-city': city && encodeURIComponent(city),
+    'x-vercel-ip-country': country,
+    'x-vercel-ip-country-region': regionCode,
+    'x-vercel-ip-latitude': latitude,
+    'x-vercel-ip-longitude': longitude,
+  };
+
   const adjustedHeaders = new Headers(request.headers);
-  if (request.cf) {
-    // TODO: replace cf geoip infos with azion metadata
-    adjustedHeaders.append('x-vercel-ip-city', 'request.cf.city');
-    adjustedHeaders.append('x-vercel-ip-country', 'request.cf.country');
-    adjustedHeaders.append('x-vercel-ip-country-region', 'request.cf.region');
-    adjustedHeaders.append('x-vercel-ip-latitude', 'request.cf.latitude');
-    adjustedHeaders.append('x-vercel-ip-longitude', 'request.cf.longitude');
+  for (const [name, value] of Object.entries(location)) {
+    if (value) adjustedHeaders.set(name, value);
   }
 
   return new Request(request, { headers: adjustedHeaders });
